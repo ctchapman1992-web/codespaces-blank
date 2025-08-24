@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Myspace-Style Music Player for X</title>
+        <script src="https://cdn.jsdelivr.net/npm/amplitudejs@5.3.2/dist/amplitude.min.js"></script>
+          <style>
+              body {
+                      background-color: #000;
+                            display: flex;
+                                  flex-direction: column;
+                                        align-items: center;
+                                              font-family: "Arial Black", Gadget, sans-serif;
+                                                    color: #fff;
+              }
+                  h1 {
+                          color: #1E90FF; /* Myspace blue */
+                                text-shadow: 0 0 5px #fff;
+                                      font-size: 24px;
+                  }
+                      #myspace-music-player {
+                              background-color: #222;
+                                    border: 2px solid #1E90FF;
+                                          padding: 10px;
+                                                width: 300px;
+                                                      border-radius: 5px;
+                                                            box-shadow: 0 0 10px #1E90FF;
+                      }
+                          .song-info {
+                                  font-size: 14px;
+                                        margin-bottom: 10px;
+                                              color: #fff;
+                          }
+                              .controls button {
+                                      background-color: #1E90FF;
+                                            border: none;
+                                                  color: #fff;
+                                                        padding: 5px 10px;
+                                                              margin: 0 5px;
+                                                                    cursor: pointer;
+                                                                          font-family: "Arial Black", sans-serif;
+                              }
+                                  .controls button:hover {
+                                          background-color: #00BFFF;
+                                  }
+                                      .progress-bar {
+                                              width: 100%;
+                                                    height: 5px;
+                                                          background-color: #444;
+                                                                margin-top: 10px;
+                                                                      cursor: pointer;
+                                      }
+                                          .progress {
+                                                  height: 100%;
+                                                        background-color: #1E90FF;
+                                                              width: 0;
+                                          }
+                                            </style>
+                                            </head>
+                                            <body>
+                                              <h1>Myspace-Style Music Player</h1>
+                                                <div id="myspace-music-player">
+                                                    <div class="song-info">
+                                                          <span id="song-name">Song Title</span> - <span id="song-artist">Artist</span>
+                                                              </div>
+                                                                  <div class="controls">
+                                                                        <button id="button-play">Play</button>
+                                                                              <button id="button-pause">Pause</button>
+                                                                                    <button id="button-prev">Prev</button>
+                                                                                          <button id="button-next">Next</button>
+                                                                                              </div>
+                                                                                                  <div class="progress-bar" id="song-played-progress">
+                                                                                                        <div class="progress" id="progress"></div>
+                                                                                                            </div>
+                                                                                                              </div>
+
+                                                                                                                <script>
+                                                                                                                    // Initialize AmplitudeJS
+                                                                                                                        Amplitude.init({
+                                                                                                                                  bindings: {
+                                                                                                                                            37: 'prev', // Left arrow
+                                                                                                                                                    39: 'next', // Right arrow
+                                                                                                                                                            32: 'play_pause' // Spacebar
+                                                                                                                                  },
+                                                                                                                                        songs: [
+                                                                                                                                                    {
+                                                                                                                                                                  name: "Feel Good",
+                                                                                                                                                                            artist: "Syn Cole",
+                                                                                                                                                                                      album: "We Are to Answer",
+                                                                                                                                                                                                url: "https://example.com/audio/Syn_Cole-Feel_Good.mp3", // Replace with your MP3 URL
+                                                                                                                                                                                                          cover_art_url: "https://example.com/img/album.jpg" // Optional cover art
+                                                                                                                                                    },
+                                                                                                                                                            // Add more songs here
+                                                                                                                                                                    {
+                                                                                                                                                                                  name: "Sample Song",
+                                                                                                                                                                                            artist: "Sample Artist",
+                                                                                                                                                                                                      url: "https://example.com/audio/sample.mp3", // Replace with another MP3 URL
+                                                                                                                                                                                                                cover_art_url: "https://example.com/img/sample.jpg"
+                                                                                                                                                                    }
+                                                                                                                                        ]
+                                                                                                                        });
+
+                                                                                                                            // Update song info display
+                                                                                                                                Amplitude.bindNewElements();
+                                                                                                                                    document.getElementById('song-name').textContent = Amplitude.getActiveSongMetadata().name;
+                                                                                                                                        document.getElementById('song-artist').textContent = Amplitude.getActiveSongMetadata().artist;
+
+                                                                                                                                            // Update song info when song changes
+                                                                                                                                                document.addEventListener('amplitude-song-changed', () => {
+                                                                                                                                                          document.getElementById('song-name').textContent = Amplitude.getActiveSongMetadata().name;
+                                                                                                                                                                document.getElementById('song-artist').textContent = Amplitude.getActiveSongMetadata().artist;
+                                                                                                                                                });
+
+                                                                                                                                                    // Progress bar click to seek
+                                                                                                                                                        document.getElementById('song-played-progress').addEventListener('click', (e) => {
+                                                                                                                                                                  const offset = e.target.getBoundingClientRect();
+                                                                                                                                                                        const x = e.pageX - offset.left;
+                                                                                                                                                                              const percentage = (x / e.target.offsetWidth) * 100;
+                                                                                                                                                                                    Amplitude.setSongPlayedPercentage(percentage);
+                                                                                                                                                        });
+
+                                                                                                                                                            // Update progress bar
+                                                                                                                                                                document.addEventListener('amplitude-time-update', () => {
+                                                                                                                                                                          const percentage = Amplitude.getSongPlayedPercentage();
+                                                                                                                                                                                document.getElementById('progress').style.width = `${percentage}%`;
+                                                                                                                                                                });
+                                                                                                                                                                  </script>
+                                                                                                                                                                  </body>
+                                                                                                                                                                  </html>
+                                                                                                                                                                })
+                                                                                                                                                        })
+                                                                                                                                                })
+                                                                                                                                                                    }
+                                                                                                                                                    }
+                                                                                                                                        ]
+                                                                                                                                  }
+                                                                                                                        })
+                                          }
+                                      }
+                                  }
+                              }
+                          }
+                      }
+                  }
+              }
